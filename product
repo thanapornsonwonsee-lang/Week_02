@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"><title>เพิ่มสินค้า</title></head>
+<body>
+  <h2>เพิ่มสินค้าใหม่</h2>
+  <input id="name" placeholder="ชื่อสินค้า"><br>
+  <input id="price" type="number" placeholder="ราคา"><br>
+  <button onclick="save()">บันทึกลงฐานข้อมูล</button>
+  <p id="status"></p>
+
+  <!-- (1) ดึงไลบรารี supabase-js จาก CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // (2) ใส่ค่าจาก Supabase (Settings > API Keys)
+    const SUPABASE_URL = "https://egfuakafgednunlfgoad.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-chW4tqK0syFQlCRTNVEYA_6Fln5rDa";
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // (3) ฟังก์ชันบันทึกข้อมูลลงตาราง products
+    async function save() {
+      const msg = document.getElementById("status");
+      const { error } = await db.from("products").insert({
+        product_name: document.getElementById("name").value,
+        price: document.getElementById("price").value
+      });
+      msg.textContent = error ? ("ผิดพลาด: " + error.message)
+                              : "บันทึกแล้ว!";
+    }
+  </script>
+</body>
+</html>
